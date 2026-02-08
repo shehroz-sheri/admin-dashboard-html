@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Admin Dashboard</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS v5.2.1 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+    <!-- External SCSS / CSS File -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,300,0,0" />
+</head>
+
+<body>
+    <!-- <img src="https://cdn-icons-png.flaticon.com/128/9441/9441924.png" alt=""> -->
+    <!-- <img src="https://cdn-icons-png.flaticon.com/128/3073/3073519.png" alt=""> -->
+    <header>
+        <nav class="d-flex justify-content-between pb-2 container-fluid">
+            <!-- <div class="d-flex flex-wrap"> -->
+            <div class="d-flex mt-3 mb-0 ms-4 flex-wrap">
+                <!-- Left Header Offcanvas -->
+                <div id="leftOffCanva">
+                    <button class="btn border-0" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions"><span
+                            class="material-symbols-outlined mail">
+                            blur_on
+                        </span></button>
+
+                    <div class="offcanvas offcanvas-start" data-bs-scroll="true" tabindex="-1"
+                        id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+                        <div class="offcanvas-header">
+                            <h5 class="offcanvas-title" id="offcanvasWithBothOptionsLabel">Backdrop with scrolling</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <p>Try scrolling the rest of the page to see this option in action.</p>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- User Header Dp Dropdown -->
+                <div id="headerDp" class="dropdown">
+                    <button id="dpBtnDropdown" class="btn dropdown-toggle py-0" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <img style="border-radius: 50%; width: 40px;"
+                            src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/8.jpg" alt="">
+                    </button>
+                    <ul class="dropdown-menu pt-0 mt-2">
+                        <li>
+                            <p class="accDp w-100 py-2 ps-3 text-secondary mb-0">Account</p>
+                        </li>
+                        <li><a class="dropdown-item accAnchor" href="javascript:void()"><span
+                                    class="dropBadge badge text-bg-primary me-2">42</span>Updates<i
+                                    class="fa-regular fa-bell ms-3"></i></a></li>
+                        <li><a class="dropdown-item accAnchor" href="javascript:void()"><span
+                                    class="dropBadge badge text-bg-success me-2">42</span>Messages<i
+                                    class="fa-regular fa-envelope-open ms-3"></i></a></li>
+                        <li><a class="dropdown-item accAnchor" href="javascript:void()"><span
+                                    class="dropBadge badge text-bg-danger me-2">42</span>Tasks<i
+                                    class="fa-regular fa-square-check ms-3"></i></a></li>
+                        <li><a class="dropdown-item accAnchor" href="javascript:void()"><span
+                                    class="dropBadge badge text-bg-warning me-2 text-light">42</span>Comments<i
+                                    class="fa-regular fa-comment ms-3"></i></a></li>
+                        <li>
+                            <p class="accDp2 w-100 py-2 ps-3 text-secondary mb-0">Settings</p>
+                        </li>
+                        <li><a class="dropdown-item accAnchor" href="javascript:void()">Profile<i
+                                    class="fa-regular fa-user ms-3"></i></a></li>
+                        <li><a class="dropdown-item accAnchor" href="javascript:void()">Settings<i
+                                    class="fa-solid fa-gear ms-3"></i></a></li>
+                        <li><a class="dropdown-item accAnchor" href="javascript:void()"><span
+                                    class="dropBadge badge text-dark fw-bold me-2" id="paymentBadge">42</span>Payments<i
+                                    class="fa-regular fa-credit-card ms-3"></i></a></li>
+                        <li><a class="dropdown-item accAnchor" href="javascript:void()"><span
+                                    class="dropBadge badge text-bg-primary me-2">42</span>Projects<i
+                                    class="fa-regular fa-note-sticky ms-3"></i></a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item accAnchor" href="javascript:void()">Lock Account<i
+                                    class="fa-solid fa-fingerprint ms-3"></i></a></li>
+                        <li><a class="dropdown-item accAnchor" href="javascript:void()">Logout<i
+                                    class="fa-solid fa-arrow-right-from-bracket ms-3"></i></a></li>
+                    </ul>
+                </div>
+                <!-- Messages Header Dropdown -->
+                <div id="hidden" class="d-flex flex-nowrap">
+                    <div class="d-flex flex-nowrap">
+                        <div class="d-flex">
+                            <div class="dropdown">
+                                <button class="btn dropdown-toggle ms-0 ps-0" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    <a href="javascript:void()" class="notification">
+                                        <span class="material-symbols-outlined mail">
+                                            drafts
+                                        </span>
+                                        <span class="badge bg-info text-light">7</span>
+                                    </a>
+                                </button>
+                                <ul id="msgDrop" class="dropdown-menu pt-0 position-absolute right-0">
+                                    <li>
+                                        <p class="accDp w-100 py-2 px-3 text-secondary mb-0 fw-bold">You have 4 messages
+                                        </p>
+                                    </li>
+
+
+                                    <li><a class="dropdown-item d-flex msgTextSize pb-2" href="javascript:void()">
+                                            <div>
+                                                <div class="d-flex justify-content-between">
+                                                    <div style="color: #463f3a;" class="fw-semibold">John Doe</div>
+                                                    <div class="text-secondary msgDropTime">Just now</div>
+                                                </div>
+                                                <div class="impMsgDrop ms-lg-5">Important Message <span
+                                                        class="text-danger">!</span>
+                                                </div>
+                                                <div class="overme text-secondary">
+                                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis,
+                                                    ut.
+                                                    Asperiores aperiam accusantium a totam numquam omnis assumenda ipsam
+                                                    dolorum
+                                                    obcaecati dicta illo ipsa, quia deserunt dolores repellendus?
+                                                    Inventore, magni?
+                                                </div>
+                                            </div>
+                                            <div class="d-flex msginnerdp me-0 pe-0">
+                                                <button type="button" class="btn position-relative p-0 m-0">
+                                                    <img id="overmeImg1" style="border-radius: 50%; width: 35px;"
+                                                        src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/7.jpg"
+                                                        alt="">
+                                                    <span
+                                                        class="onlineBadge position-absolute translate-middle p-1 bg-success border border-light rounded-circle">
+                                                        <span class="visually-hidden">New alerts</span>
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </a></li>
+                                    <li><a class="dropdown-item d-flex msgTextSize pb-2" href="javascript:void()">
+                                            <div class="mx-0 px-0">
+                                                <div class="d-flex justify-content-between">
+                                                    <div style="color: #463f3a;" class="fw-semibold">John Doe</div>
+                                                    <div class="text-secondary me-lg-3">5 min ago</div>
+                                                </div>
+                                                <div class="ms-lg-5">Meeting Schedule <span class="text-danger">!</span>
+                                                </div>
+                                                <div class="overme text-secondary">
+                                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis,
+                                                    ut.
+                                                    Asperiores aperiam accusantium a totam numquam omnis assumenda ipsam
+                                                    dolorum
+                                                    obcaecati dicta illo ipsa, quia deserunt dolores repellendus?
+                                                    Inventore, magni?
+                                                </div>
+                                            </div>
+                                            <div class="d-flex msginnerdp">
+                                                <button type="button" class="btn position-relative p-0 m-0">
+                                                    <img id="overmeImg2" style="border-radius: 50%; width: 35px;"
+                                                        src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/6.jpg"
+                                                        alt="">
+                                                    <span
+                                                        class="onlineBadge position-absolute translate-middle p-1 bg-warning border border-light rounded-circle">
+                                                        <span class="visually-hidden">New alerts</span>
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </a></li>
+                                    <li><a class="dropdown-item d-flex msgTextSize pb-2" href="javascript:void()">
+                                            <div>
+                                                <div class="d-flex justify-content-between">
+                                                    <div style="color: #463f3a;" class="fw-semibold">John Doe</div>
+                                                    <div class="text-secondary me-3">1:52 PM</div>
+                                                </div>
+                                                <div class="ms-lg-5">Investment Proposal <span
+                                                        class="text-danger">!</span>
+                                                </div>
+                                                <div class="overme text-secondary">
+                                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis,
+                                                    ut.
+                                                    Asperiores aperiam accusantium a totam numquam omnis assumenda ipsam
+                                                    dolorum
+                                                    obcaecati dicta illo ipsa, quia deserunt dolores repellendus?
+                                                    Inventore, magni?
+                                                </div>
+                                            </div>
+                                            <div class="d-flex msginnerdp">
+                                                <button type="button" class="btn position-relative p-0 m-0">
+                                                    <img id="overmeImg3" style="border-radius: 50%; width: 35px;"
+                                                        src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/5.jpg"
+                                                        alt="">
+                                                    <span
+                                                        class="onlineBadge position-absolute translate-middle p-1 bg-danger border border-light rounded-circle">
+                                                        <span class="visually-hidden">New alerts</span>
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </a></li>
+                                    <li><a class="dropdown-item d-flex msgTextSize pb-2" href="javascript:void()">
+                                            <div>
+                                                <div class="d-flex justify-content-between">
+                                                    <div style="color: #463f3a;" class="fw-semibold">John Doe</div>
+                                                    <div class="text-secondary me-3">4:03 AM</div>
+                                                </div>
+                                                <div class="ms-lg-5">Profit List <span class="text-danger">!</span>
+                                                </div>
+                                                <div class="overme text-secondary">
+                                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis,
+                                                    ut.
+                                                    Asperiores aperiam accusantium a totam numquam omnis assumenda ipsam
+                                                    dolorum
+                                                    obcaecati dicta illo ipsa, quia deserunt dolores repellendus?
+                                                    Inventore, magni?
+                                                </div>
+                                            </div>
+                                            <div class="d-flex msginnerdp">
+                                                <button type="button" class="btn position-relative p-0 m-0">
+                                                    <img id="overmeImg4" style="border-radius: 50%; width: 35px;"
+                                                        src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/4.jpg"
+                                                        alt="">
+                                                    <span
+                                                        class="onlineBadge position-absolute translate-middle p-1 bg-danger border border-light rounded-circle">
+                                                        <span class="visually-hidden">New alerts</span>
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </a></li>
+                                    <!-- <li id="nonefour">
+                                        <a class="dropdown-item d-flex msgTextSize pb-2" href="javascript:void()">
+                                            <div>
+                                                <div class="d-flex justify-content-between">
+                                                    <div style="color: #463f3a;" class="fw-semibold">John Doe</div>
+                                                    <div class="text-secondary me-lg-3">4:03 AM</div>
+                                                </div>
+                                                <div class="ms-lg-5">Profit List <span class="text-danger">!</span></div>
+                                                <div class="overme text-secondary">
+                                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Corporis,
+                                                    ut.
+                                                    Asperiores aperiam accusantium a totam numquam omnis assumenda ipsam
+                                                    dolorum
+                                                    obcaecati dicta illo ipsa, quia deserunt dolores repellendus?
+                                                    Inventore, magni?
+                                                </div>
+                                            </div>
+                                            <div class="d-flex msginnerdp ms-0 ps-0">
+                                                <button type="button" class="btn position-relative p-0 m-0">
+                                                    <img id="overmeImg4" style="border-radius: 50%; width: 35px; margin: 0;"
+                                                        src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/4.jpg"
+                                                        alt="">
+                                                    <span
+                                                        class="onlineBadge position-absolute translate-middle p-1 bg-primary border border-light rounded-circle">
+                                                        <span class="visually-hidden">New alerts</span>
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </a></li> -->
+
+
+                                    <li><a class="dropdown-item text-center text-secondary fw-bold m-0"
+                                            href="javascript:void()">View all messages</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- Tasks Header Dropdown -->
+                            <div class="dropdown">
+                                <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    <a href="javascript:void()" class="notification">
+                                        <span class="material-symbols-outlined mail">
+                                            format_list_bulleted
+                                        </span>
+                                        <span class="badge bg-warning text-light">5</span>
+                                    </a>
+                                </button>
+                                <ul class="dropdown-menu pt-0 mt-2">
+                                    <li>
+                                        <p class="accDp w-100 py-2 px-3 text-secondary mb-0 fw-bold">You have 5 pending
+                                            tasks</p>
+                                    </li>
+                                    <li><a class="dropdown-item accAnchor3" href="javascript:void()"><b>0%</b> Upgrade
+                                            NPM & Bower
+                                            <div class="progress flex-row-reverse my-1" role="progressbar"
+                                                aria-label="Success example" aria-valuenow="0" aria-valuemin="0"
+                                                aria-valuemax="100">
+                                                <div class="progress-bar bg-success" style="width: 0%"></div>
+                                            </div>
+                                        </a></li>
+                                    <li><a class="dropdown-item accAnchor3" href="javascript:void()"><b>25%</b> React JS
+                                            Version
+                                            <div class="progress flex-row-reverse my-1" role="progressbar"
+                                                aria-label="Success example" aria-valuenow="25" aria-valuemin="0"
+                                                aria-valuemax="100">
+                                                <div class="progress-bar bg-danger" style="width: 25%"></div>
+                                            </div>
+                                        </a></li>
+                                    <li><a class="dropdown-item accAnchor3" href="javascript:void()"><b>50%</b> Vue JS
+                                            Version
+                                            <div class="progress flex-row-reverse my-1" role="progressbar"
+                                                aria-label="Success example" aria-valuenow="50" aria-valuemin="0"
+                                                aria-valuemax="100">
+                                                <div class="progress-bar bg-warning" style="width: 50%"></div>
+                                            </div>
+                                        </a></li>
+                                    <li><a class="dropdown-item accAnchor3" href="javascript:void()"><b>75%</b> Add new
+                                            layouts
+                                            <div class="progress flex-row-reverse my-1" role="progressbar"
+                                                aria-label="Success example" aria-valuenow="75" aria-valuemin="0"
+                                                aria-valuemax="100">
+                                                <div class="progress-bar bg-primary" style="width: 75%"></div>
+                                            </div>
+                                        </a></li>
+                                    <li><a class="dropdown-item accAnchor3" href="javascript:void()"><b>100%</b> Angular
+                                            8 Version
+                                            <div class="progress flex-row-reverse my-1" role="progressbar"
+                                                aria-label="Success example" aria-valuenow="100" aria-valuemin="0"
+                                                aria-valuemax="100">
+                                                <div class="progress-bar bg-success" style="width: 100%"></div>
+                                            </div>
+                                        </a></li>
+                                    <li>
+                                        <hr class="dropdown-divider m-0">
+                                    </li>
+                                    <li><a class="dropdown-item text-center text-secondary fw-bold m-0"
+                                            href="javascript:void()">View all tasks</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Notification Header Dropdown -->
+                            <div class="dropdown">
+                                <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    <a href="javascript:void()" class="notification">
+                                        <span class="material-symbols-outlined mail">
+                                            notifications
+                                        </span>
+                                        <span class="badge bg-danger text-light">5</span>
+                                    </a>
+                                </button>
+                                <ul class="dropdown-menu py-0">
+                                    <li>
+                                        <p class="accDp w-100 py-2 px-3 text-secondary mb-0 fw-bold">You have 5
+                                            notifications</p>
+                                    </li>
+                                    <li><a class="dropdown-item accAnchor" href="javascript:void()">New user
+                                            registered<i class="fa-solid fa-user-plus ms-3 text-success"
+                                                style="font-size: small;"></i></a>
+                                    </li>
+                                    <li><a class="dropdown-item accAnchor" href="javascript:void()">User deleted<i
+                                                class="fa-solid fa-user-xmark ms-3 text-danger"
+                                                style="font-size: small;"></i></a>
+                                    </li>
+                                    <li><a class="dropdown-item accAnchor" href="javascript:void()">Sales report is
+                                            ready<i class="fa-solid fa-chart-simple ms-3 text-primary"
+                                                style="font-size: small;"></i></a></li>
+                                    <li><a class="dropdown-item accAnchor" href="javascript:void()">New client<i
+                                                class="fa-solid fa-basket-shopping ms-3 text-success"
+                                                style="font-size: small;"></i></a></li>
+                                    <li><a class="dropdown-item accAnchor" href="javascript:void()">Server overloaded<i
+                                                class="fa-brands fa-stack-overflow ms-3 text-warning"
+                                                style="font-size: small;"></i></a></li>
+                                    <li>
+                                        <p class="accDp2 w-100 py-2 px-3 text-secondary mb-0 fw-bold">Server</p>
+                                    </li>
+                                    <li><a class="dropdown-item accAnchor3 text-uppercase fw-bolder pb-0"
+                                            href="javascript:void()">cpu usage
+                                            <div class="progress flex-row-reverse my-1" role="progressbar"
+                                                aria-label="Primary example" aria-valuenow="25" aria-valuemin="0"
+                                                aria-valuemax="100">
+                                                <div class="progress-bar bg-primary" style="width: 25%"></div>
+                                            </div>
+                                            <p class="fw-normal text-capitalize">.Processes. 1/4 Cores 348</p>
+                                        </a></li>
+                                    <li><a class="dropdown-item accAnchor3 text-uppercase fw-bolder pb-0"
+                                            href="javascript:void()">memory usage
+                                            <div class="progress flex-row-reverse my-1" role="progressbar"
+                                                aria-label="Warning example" aria-valuenow="70" aria-valuemin="0"
+                                                aria-valuemax="100">
+                                                <div class="progress-bar bg-warning" style="width: 70%"></div>
+                                            </div>
+                                            <p class="fw-normal">11444GB / 16384GB</p>
+                                        </a></li>
+                                    <li><a class="dropdown-item accAnchor3 text-uppercase fw-bolder pb-0"
+                                            href="javascript:void()">ssd 1 usage
+                                            <div class="progress flex-row-reverse my-1" role="progressbar"
+                                                aria-label="Danger example" aria-valuenow="94" aria-valuemin="0"
+                                                aria-valuemax="100">
+                                                <div class="progress-bar bg-danger" style="width: 94%"></div>
+                                            </div>
+                                            <p class="fw-normal">243GB / 256GB</p>
+                                        </a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modes -->
+                <div id="visualMoods" class="d-flex mx-4 mt-0 pt-0 d-none">
+                    <div id="moon"><span class="material-symbols-outlined">
+                            dark_mode
+                        </span></div>
+                    <div id="sun"><span class="material-symbols-outlined">
+                            light_mode
+                        </span></div>
+                </div>
+            </div>
+            <!-- </div> -->
+
+            <!-- <div class="mt-3 mb-0 pb-0 me-3 d-flex flex-wrap-reverse justify-content-end"> -->
+            <div id="hidden" class="mb-0 pb-0 mt-4 ms-auto">
+                <a class="mail mx-1" href="javascript:void()">Settings</a>
+                <a class="mail mx-1" href="javascript:void()">Users</a>
+                <a class="mail mx-1" href="javascript:void()">Dashboard</a>
+            </div>
+
+            <!-- Right Header Offcanvas -->
+            <div class="m-0 p-0 mt-4">
+                <button class="btn border-0 m-0 p-0 mx-3" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"><span
+                        class="material-symbols-outlined mail">
+                        menu
+                    </span></button>
+                <div style="width: 300px;" class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1"
+                    id="offcanvasRight" aria-labelledby="offcanvasRight">
+                    <div class="offcanvas-header d-flex justify-content-end">
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <div class="d-flex justify-content-between">
+                            <div class="badge bg-danger"><span class="px-1">Pro</span></div>
+                            <div class="text-secondary"><span class="mx-2">Google Maps</span> <i
+                                    class="fa-regular fa-map mx-1"></i></div>
+                        </div>
+
+                        <div>
+                            <h5>Extras</h5>
+                            <div class="dropdown">
+                                <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                    Pages <i class="fa-regular fa-star"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Action</a></li>
+                                    <li><a class="dropdown-item" href="#">Another action</a></li>
+                                    <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- </div> -->
+        </nav>
+        <!-- Lower Header -->
+        <div class="text-end me-4 lowerHeader">
+            <a class="text-secondary" href="javascript:void()">Dashboard</a>
+            <span id="headSlash"> / </span>
+            <a class="mail text-black" href="javascript:void()">Home</a>
+        </div>
+    </header>
+
+
+
+
+
+
+    <main>
+        <!-- <canvas id="myChart" style="width:100%;max-width:700px"></canvas> -->
+        <div>
+            <canvas id="myChart"></canvas>
+          </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <br><br>
+        <div class="container">
+
+            <!-- Social Cards -->
+            <div class="row my-4">
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                    <div style="box-shadow: 0 4px 5px -2px gray;" class="rounded">
+                        <div style="background-color: #2a6f97cc;" class="w-100 text-center rounded-top"><i
+                                style="font-size: 3.6rem; padding: 35px 0;"
+                                class="fa-brands fa-linkedin text-white"></i></div>
+                        <div class="text-uppercase text-center d-flex my-3 py-1 pb-4">
+                            <div class="col-6 border-end">
+                                <p class="my-0 fw-semibold fs-5">292</p>
+                                <p style="font-size: small;" class="my-0 text-secondary">Feeds</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="my-0 fw-semibold fs-5">+500</p>
+                                <p style="font-size: small;" class="my-0 text-secondary">contacts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                    <div style="box-shadow: 0 4px 5px -2px gray;" class="rounded">
+                        <div style="background-color: #00a8e8;" class="w-100 text-center rounded-top"><i
+                                style="font-size: 3.6rem; padding: 35px 0;" class="fa-brands fa-twitter text-white"></i>
+                        </div>
+                        <div class="text-uppercase text-center d-flex my-3 py-1 pb-4">
+                            <div class="col-6 border-end">
+                                <p class="my-0 fw-semibold fs-5">1.792</p>
+                                <p style="font-size: small;" class="my-0 text-secondary">tweets</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="my-0 fw-semibold fs-5">973k</p>
+                                <p style="font-size: small;" class="my-0 text-secondary">followers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                    <div style="box-shadow: 0 4px 5px -2px gray;" class="rounded">
+                        <div style="background-color: #2a6f97;" class="w-100 text-center rounded-top"><i
+                                style="font-size: 3.6rem; padding: 35px 0;"
+                                class="fa-brands fa-facebook-f text-white"></i></div>
+                        <div class="text-uppercase text-center d-flex my-3 py-1 pb-4">
+                            <div class="col-6 border-end">
+                                <p class="my-0 fw-semibold fs-5">459</p>
+                                <p style="font-size: small;" class="my-0 text-secondary">Feeds</p>
+                            </div>
+                            <div class="vr"></div>
+                            <div class="col-6">
+                                <p class="my-0 fw-semibold fs-5">89k</p>
+                                <p style="font-size: small;" class="my-0 text-secondary">friends</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traffic and Sales Section Whole -->
+            <div class="dataContainer container rounded-3 border px-0">
+                <h3 class="text-end fs-6 fw-normal py-2 border-bottom"><span class="px-3">Traffic & Sales</span></h3>
+                <div class="row">
+                    <div class="col-lg-6 col-sm-12 col-md-12 px-3">
+                        <div class="row m-0">
+                            <div class="col-6 text-end border-end border-5 border-success">
+                                <p class="text-secondary py-0 my-0 newP">Organic</p>
+                                <p style="color: dimgray;" class="py-0 fw-semibold fs-5 my-0">49.123</p>
+                            </div>
+                            <div class="col-6 text-end border-end border-5 border-warning">
+                                <p class="text-secondary py-0 my-0 newP">PageViews</p>
+                                <p style="color: dimgray;" class="py-0 fw-semibold fs-5 my-0">78.623</p>
+                            </div>
+                        </div>
+                        <hr class="ms-3">
+                        <div class="ms-3">
+                            <div class="d-flex justify-content-between mt-3">
+                                <div class="fw-semibold">43%</div>
+                                <div>Male <i class="fa-solid fa-person ms-2 fs-5"></i></div>
+                            </div>
+                            <div class="progress flex-row-reverse my-1" role="progressbar" aria-label="Warning example"
+                                aria-valuenow="43" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-warning" style="width: 43%"></div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <div class="fw-semibold">37%</div>
+                                <div>Female <i class="fa-solid fa-person-dress ms-2 fs-5"></i></div>
+                            </div>
+                            <div class="progress flex-row-reverse my-1 mb-5" role="progressbar"
+                                aria-label="Warning example" aria-valuenow="37" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-warning" style="width: 37%"></div>
+                            </div>
+
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <div class="fw-semibold"><span class="text-secondary fw-normal">(56%)</span> 191.235
+                                </div>
+                                <div>Organic Search <i class="fa-solid fa-g ms-2 fs-5 fw-bold"></i></div>
+                            </div>
+                            <div class="progress flex-row-reverse my-1" role="progressbar" aria-label="Success example"
+                                aria-valuenow="55" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-success" style="width: 55%"></div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <div class="fw-semibold"><span class="text-secondary fw-normal">(15%)</span> 51.223
+                                </div>
+                                <div>Facebook <i class="fa-brands fa-facebook-f ms-2 fs-5 fw-bold"></i></div>
+                            </div>
+                            <div class="progress flex-row-reverse my-1" role="progressbar" aria-label="Success example"
+                                aria-valuenow="15" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-success" style="width: 15%"></div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <div class="fw-semibold"><span class="text-secondary fw-normal">(11%)</span> 37.564
+                                </div>
+                                <div>Twitter <i class="fa-brands fa-twitter ms-2 fs-5 fw-bold"></i></div>
+                            </div>
+                            <div class="progress flex-row-reverse my-1" role="progressbar" aria-label="Success example"
+                                aria-valuenow="11" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-success" style="width: 11%"></div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <div class="fw-semibold"><span class="text-secondary fw-normal">(8%)</span> 27.319</div>
+                                <div>LinkedIn <i class="fa-brands fa-linkedin ms-2 fs-5 fw-bold"></i></div>
+                            </div>
+                            <div class="progress flex-row-reverse my-1" role="progressbar" aria-label="Success example"
+                                aria-valuenow="8" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar bg-success" style="width: 8%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Traffic & Sales Section -->
+                    <div id="trafficSales" class="col-lg-6 col-sm-12 col-md-12 px-4">
+                        <div class="row m-0">
+                            <div class="col-6 text-end border-end border-5 border-danger">
+                                <p class="text-secondary py-0 my-0 newP">Recurring Clients</p>
+                                <p style="color: dimgray;" class="py-0 fw-semibold fs-5 my-0">22.643</p>
+                            </div>
+                            <div class="col-6 text-end border-end border-5 border-primary">
+                                <p class="text-secondary py-0 my-0 newP">New Clients</p>
+                                <p style="color: dimgray;" class="py-0 fw-semibold fs-5 my-0">9.123</p>
+                            </div>
+                        </div>
+
+                        <hr class="">
+
+                        <div class="d-flex justify-content-between flex-nowrap w-100">
+                            <div class="progressDays progressWidth pt-1">
+                                <div class="progress my-1 flex-row-reverse" role="progressbar"
+                                    aria-label="Success example" aria-valuenow="25" aria-valuemin="0"
+                                    aria-valuemax="100">
+                                    <div class="progress-bar bg-primary" style="width: 25%"></div>
+                                </div>
+                                <div class="progress my-1 flex-row-reverse" role="progressbar" aria-label="Info example"
+                                    aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar bg-danger" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            <div class="text-secondary days">Monday</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between me-3 flex-nowrap my-4 w-100">
+                            <div class="progressDays progressWidth pt-1">
+                                <div class="progress my-1 flex-row-reverse" role="progressbar"
+                                    aria-label="Success example" aria-valuenow="60" aria-valuemin="0"
+                                    aria-valuemax="100">
+                                    <div class="progress-bar bg-primary" style="width: 60%"></div>
+                                </div>
+                                <div class="progress my-1 flex-row-reverse" role="progressbar" aria-label="Info example"
+                                    aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar bg-danger" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div class="text-secondary days">Tuesday</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between me-3 flex-nowrap my-4 w-100">
+                            <div class="progressDays progressWidth pt-1">
+                                <div class="progress my-1 flex-row-reverse" role="progressbar"
+                                    aria-label="Success example" aria-valuenow="20" aria-valuemin="0"
+                                    aria-valuemax="100">
+                                    <div class="progress-bar bg-primary" style="width: 20%"></div>
+                                </div>
+                                <div class="progress my-1 flex-row-reverse" role="progressbar" aria-label="Info example"
+                                    aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar bg-danger" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            <div class="text-secondary days">Wednesday</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between me-3 flex-nowrap my-4 w-100">
+                            <div class="progressDays progressWidth pt-1">
+                                <div class="progress my-1 flex-row-reverse" role="progressbar"
+                                    aria-label="Success example" aria-valuenow="45" aria-valuemin="0"
+                                    aria-valuemax="100">
+                                    <div class="progress-bar bg-primary" style="width: 45%"></div>
+                                </div>
+                                <div class="progress my-1 flex-row-reverse" role="progressbar" aria-label="Info example"
+                                    aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar bg-danger" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="text-secondary days">Thursday</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between me-3 flex-nowrap my-4 w-100">
+                            <div class="progressDays progressWidth pt-1">
+                                <div class="progress my-1 flex-row-reverse" role="progressbar"
+                                    aria-label="Success example" aria-valuenow="30" aria-valuemin="0"
+                                    aria-valuemax="100">
+                                    <div class="progress-bar bg-primary" style="width: 30%"></div>
+                                </div>
+                                <div class="progress my-1 flex-row-reverse" role="progressbar" aria-label="Info example"
+                                    aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar bg-danger" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <div class="text-secondary days">Friday</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between me-3 flex-nowrap my-4 w-100">
+                            <div class="progressDays progressWidth pt-1">
+                                <div class="progress my-1 flex-row-reverse" role="progressbar"
+                                    aria-label="Success example" aria-valuenow="15" aria-valuemin="0"
+                                    aria-valuemax="100">
+                                    <div class="progress-bar bg-primary" style="width: 15%"></div>
+                                </div>
+                                <div class="progress my-1 flex-row-reverse" role="progressbar" aria-label="Info example"
+                                    aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar bg-danger" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div class="text-secondary days">Saturday</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between me-3 flex-nowrap my-4 w-100">
+                            <div class="progressDays progressWidth pt-1">
+                                <div class="progress my-1 flex-row-reverse" role="progressbar"
+                                    aria-label="Success example" aria-valuenow="10" aria-valuemin="0"
+                                    aria-valuemax="100">
+                                    <div class="progress-bar bg-primary" style="width: 10%"></div>
+                                </div>
+                                <div class="progress my-1 flex-row-reverse" role="progressbar" aria-label="Info example"
+                                    aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar bg-danger" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <div class="text-secondary days">Sunday</div>
+                        </div>
+                    </div>
+                </div>
+                <br><br><br>
+
+
+                <!-- Table Section -->
+                <div style="overflow-x: auto;">
+                    <table class="table table-hover table-responsive border text-nowrap">
+                        <thead>
+                            <tr>
+                                <th class="text-end fw-semibold" scope="col">Activity</th>
+                                <th class="fw-semibold text-center" scope="col">Payment Method</th>
+                                <th class="fw-semibold text-end" scope="col">Usage</th>
+                                <th class="fw-semibold text-center" scope="col">Country</th>
+                                <th class="fw-semibold text-end" scope="col">User</th>
+                                <th class="fw-semibold text-center" scope="col"><i class="fa-solid fa-user-group"></i>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-end d-flex justify-content-between">
+                                    <div>
+                                        <div class="dropdown">
+                                            <button class="btn p-0 m-0 mt-2 dropdown-toggle" type="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                <span class="material-symbols-outlined">
+                                                    more_vert
+                                                </span>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Info</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Edit</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-danger"
+                                                        href="javascript:void()">Delete</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="m-0 text-secondary msgTextSize">Last login</p>
+                                        <p class="fw-semibold m-0">10 sec ago</p>
+                                    </div>
+                                </td>
+                                <td class="text-center fs-4"><i class="fa-brands fa-cc-mastercard"></i></td>
+                                <td class="">
+                                    <div class="d-flex justify-content-between msgTextSize">
+                                        <div class="text-secondary">Jun 10, 2022 - Jun 11, 2020</div>
+                                        <div class="text-secondary ms-3">50%</div>
+                                    </div>
+                                    <div class="progress my-1" role="progressbar" aria-label="Basic example"
+                                        aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar bg-success" style="width: 50%"></div>
+                                    </div>
+                                </td>
+                                <td class="text-center"><img style="width: 30px;"
+                                        src="https://cdn.britannica.com/33/4833-004-828A9A84/Flag-United-States-of-America.jpg"
+                                        alt=""></td>
+                                <td class="text-end">
+                                    <p class="m-0">Yiorgos Avraamu</p>
+                                    <p class="text-secondary m-0 msgTextSize">New | Registered: Jan 1, 2020</p>
+                                </td>
+                                <td class="text-center">
+                                    <button type="button" class="btn position-relative p-0 m-0">
+                                        <img style="border-radius: 50%; width: 35px;"
+                                            src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/7.jpg"
+                                            alt="">
+                                        <span
+                                            class="onlineBadge1 position-absolute translate-middle p-1 bg-success border border-light rounded-circle">
+                                            <span class="visually-hidden">New alerts</span>
+                                        </span>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-end d-flex justify-content-between">
+                                    <div>
+                                        <div class="dropdown">
+                                            <button class="btn p-0 m-0 mt-2 dropdown-toggle" type="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                <span class="material-symbols-outlined">
+                                                    more_vert
+                                                </span>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Info</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Edit</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-danger"
+                                                        href="javascript:void()">Delete</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="m-0 text-secondary msgTextSize">Last login</p>
+                                        <p class="fw-semibold m-0">5 minutes ago</p>
+                                    </div>
+                                </td>
+                                <td class="text-center fs-4"><i class="fa-brands fa-cc-visa"></i></td>
+                                <td class="">
+                                    <div class="d-flex justify-content-between msgTextSize">
+                                        <div class="text-secondary">Jun 10, 2022 - Jun 11, 2020</div>
+                                        <div class="text-secondary">10%</div>
+                                    </div>
+                                    <div class="progress my-1" role="progressbar" aria-label="Basic example"
+                                        aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar bg-primary" style="width: 10%"></div>
+                                    </div>
+                                </td>
+                                <td class="text-center"><img style="width: 30px;"
+                                        src="https://cdn.britannica.com/46/3346-004-D3BDE016/flag-symbolism-Pakistan-design-Islamic.jpg"
+                                        alt=""></td>
+                                <td class="text-end">
+                                    <p class="m-0">Avram Tarasios</p>
+                                    <p class="text-secondary m-0 msgTextSize">Recurring | Registered: Jan 1, 2020</p>
+                                </td>
+                                <td class="text-center">
+                                    <button type="button" class="btn position-relative p-0 m-0">
+                                        <img style="border-radius: 50%; width: 35px;"
+                                            src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/2.jpg"
+                                            alt="">
+                                        <span
+                                            class="onlineBadge1 position-absolute translate-middle p-1 bg-danger border border-light rounded-circle">
+                                            <span class="visually-hidden">New alerts</span>
+                                        </span>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-end d-flex justify-content-between">
+                                    <div>
+                                        <div class="dropdown">
+                                            <button class="btn p-0 m-0 mt-2 dropdown-toggle" type="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                <span class="material-symbols-outlined">
+                                                    more_vert
+                                                </span>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Info</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Edit</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-danger"
+                                                        href="javascript:void()">Delete</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="m-0 text-secondary msgTextSize">Last login</p>
+                                        <p class="fw-semibold m-0">1 hour ago</p>
+                                    </div>
+                                </td>
+                                <td class="text-center fs-4"><i class="fa-brands fa-cc-stripe"></i></td>
+                                <td class="">
+                                    <div class="d-flex justify-content-between msgTextSize">
+                                        <div class="text-secondary">Jun 10, 2022 - Jun 11, 2020</div>
+                                        <div class="text-secondary">74%</div>
+                                    </div>
+                                    <div class="progress my-1" role="progressbar" aria-label="Basic example"
+                                        aria-valuenow="74" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar bg-warning" style="width: 74%"></div>
+                                    </div>
+                                </td>
+                                <td class="text-center"><img style="width: 30px;"
+                                        src="https://cdn.britannica.com/97/1597-004-05816F4E/Flag-India.jpg" alt="">
+                                </td>
+                                <td class="text-end">
+                                    <p class="m-0">Quintin Ed</p>
+                                    <p class="text-secondary m-0 msgTextSize">New | Registered: Jan 1, 2020</p>
+                                </td>
+                                <td class="text-center">
+                                    <button type="button" class="btn position-relative p-0 m-0">
+                                        <img style="border-radius: 50%; width: 35px;"
+                                            src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/3.jpg"
+                                            alt="">
+                                        <span
+                                            class="onlineBadge1 position-absolute translate-middle p-1 bg-warning border border-light rounded-circle">
+                                            <span class="visually-hidden">New alerts</span>
+                                        </span>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-end d-flex justify-content-between">
+                                    <div>
+                                        <div class="dropdown">
+                                            <button class="btn p-0 m-0 mt-2 dropdown-toggle" type="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                <span class="material-symbols-outlined">
+                                                    more_vert
+                                                </span>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Info</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Edit</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-danger"
+                                                        href="javascript:void()">Delete</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="m-0 text-secondary msgTextSize">Last login</p>
+                                        <p class="fw-semibold m-0">Last month</p>
+                                    </div>
+                                </td>
+                                <td class="text-center fs-4"><i class="fa-brands fa-cc-paypal"></i></td>
+                                <td class="">
+                                    <div class="d-flex justify-content-between msgTextSize">
+                                        <div class="text-secondary">Jun 10, 2022 - Jun 11, 2020</div>
+                                        <div class="text-secondary">98%</div>
+                                    </div>
+                                    <div class="progress my-1" role="progressbar" aria-label="Basic example"
+                                        aria-valuenow="98" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar bg-danger" style="width: 98%"></div>
+                                    </div>
+                                </td>
+                                <td class="text-center"><img style="width: 30px;"
+                                        src="https://upload.wikimedia.org/wikipedia/en/thumb/b/ba/Flag_of_Germany.svg/1200px-Flag_of_Germany.svg.png"
+                                        alt=""></td>
+                                <td class="text-end">
+                                    <p class="m-0">Enéas Kwadwo</p>
+                                    <p class="text-secondary m-0 msgTextSize">New | Registered: Jan 1, 2020</p>
+                                </td>
+                                <td class="text-center">
+                                    <button type="button" class="btn position-relative p-0 m-0">
+                                        <img style="border-radius: 50%; width: 35px;"
+                                            src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/4.jpg"
+                                            alt="">
+                                        <span
+                                            class="onlineBadge1 position-absolute translate-middle p-1 bg-light border border-light rounded-circle">
+                                            <span class="visually-hidden">New alerts</span>
+                                        </span>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-end d-flex justify-content-between">
+                                    <div>
+                                        <div class="dropdown">
+                                            <button class="btn p-0 m-0 mt-2 dropdown-toggle" type="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                <span class="material-symbols-outlined">
+                                                    more_vert
+                                                </span>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Info</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Edit</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-danger"
+                                                        href="javascript:void()">Delete</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="m-0 text-secondary msgTextSize">Last login</p>
+                                        <p class="fw-semibold m-0">Last week</p>
+                                    </div>
+                                </td>
+                                <td class="text-center fs-4"><i class="fa-brands fa-cc-apple-pay"></i></td>
+                                <td class="">
+                                    <div class="d-flex justify-content-between msgTextSize">
+                                        <div class="text-secondary">Jun 10, 2022 - Jun 11, 2020</div>
+                                        <div class="text-secondary">22%</div>
+                                    </div>
+                                    <div class="progress my-1" role="progressbar" aria-label="Basic example"
+                                        aria-valuenow="22" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar bg-primary" style="width: 22%"></div>
+                                    </div>
+                                </td>
+                                <td class="text-center"><img style="width: 30px;"
+                                        src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Canada_%28Pantone%29.svg"
+                                        alt=""></td>
+                                <td class="text-end">
+                                    <p class="m-0">
+                                        Agapetus Tadeáš</p>
+                                    <p class="text-secondary m-0 msgTextSize">New | Registered: Jan 1, 2020</p>
+                                </td>
+                                <td class="text-center">
+                                    <button type="button" class="btn position-relative p-0 m-0">
+                                        <img style="border-radius: 50%; width: 35px;"
+                                            src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/5.jpg"
+                                            alt="">
+                                        <span
+                                            class="onlineBadge1 position-absolute translate-middle p-1 bg-success border border-light rounded-circle">
+                                            <span class="visually-hidden">New alerts</span>
+                                        </span>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-end d-flex justify-content-between">
+                                    <div>
+                                        <div class="dropdown">
+                                            <button class="btn p-0 m-0 mt-2 dropdown-toggle" type="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                <span class="material-symbols-outlined">
+                                                    more_vert
+                                                </span>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Info</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-secondary"
+                                                        href="javascript:void()">Edit</a>
+                                                </li>
+                                                <li><a class="dropdown-item text-danger"
+                                                        href="javascript:void()">Delete</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="m-0 text-secondary msgTextSize">Last login</p>
+                                        <p class="fw-semibold m-0">Yesterday</p>
+                                    </div>
+                                </td>
+                                <td class="text-center fs-4"><i class="fa-brands fa-cc-amex"></i></td>
+                                <td class="">
+                                    <div class="d-flex justify-content-between msgTextSize">
+                                        <div class="text-secondary">Jun 10, 2022 - Jun 11, 2020</div>
+                                        <div class="text-secondary">43%</div>
+                                    </div>
+                                    <div class="progress my-1" role="progressbar" aria-label="Basic example"
+                                        aria-valuenow="43" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar bg-success" style="width: 43%"></div>
+                                    </div>
+                                </td>
+                                <td class="text-center"><img style="width: 30px;"
+                                        src="https://media.istockphoto.com/id/657672844/vector/flag-of-state-of-palestine.jpg?s=612x612&w=0&k=20&c=g0quwdGePUr6CpXcnBxIjr07t_a_FhNH2VY5KBYTIwA="
+                                        alt=""></td>
+                                <td class="text-end">
+                                    <p class="m-0">Friderik Dávid</p>
+                                    <p class="text-secondary m-0 msgTextSize">New | Registered: Jan 1, 2020</p>
+                                </td>
+                                <td class="text-center">
+                                    <button type="button" class="btn position-relative p-0 m-0">
+                                        <img style="border-radius: 50%; width: 35px;"
+                                            src="https://coreui.io/demos/bootstrap/4.3/dark/rtl/assets/img/avatars/6.jpg"
+                                            alt="">
+                                        <span
+                                            class="onlineBadge1 position-absolute translate-middle p-1 bg-danger border border-light rounded-circle">
+                                            <span class="visually-hidden">New alerts</span>
+                                        </span>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <br>
+    </main>
+    <footer style="background-color: lightgray;"
+        class="d-flex justify-content-between px-5 py-2 border-top flex-wrap-reverse">
+        <div>
+            <span>Made by </span>
+            <!-- <a href="https://facebook.com/shehroz.arshad.376" target="_blank">Shehroz Arshad</a> -->
+            <!-- Button trigger modal -->
+            <button type="button" class="btn px-1 py-0 m-0 mb-1" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                Shehroz Arshad
+            </button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="exampleModalLabel">Shehroz Arshad</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-dialog modal-dialog-scrollable">
+                            <div class="text-center">
+                                <img style="width: 200px;"
+                                    src="./Assests/293112607_1924473794418279_7968560051165470235_n.jpg" alt="">
+                            </div>
+                            <p class="m-4 mb-1">I'm Shehroz Arshad. I'm doing BS Computer Science from Govt. Islamia
+                                College Faisalabad. Along with BS-CS, I am also studying in SMIT for Web and Mobile
+                                Application Development.</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>Copyright &copy; 2023. All Rights Reserved by
+            <a href="https://facebook.com/shehroz.arshad.376" target="_blank">shehroz.arshad.376</a>
+            <!-- <a class="text-secondary fs-6"
+                href="https://facebook.com/shehroz.arshad.376" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+            <a class="text-secondary fs-6" href="https://instagram.com/shehroz.sheri1" target="_blank"><i
+                    class="fa-brands fa-instagram"></i></a> -->
+        </div>
+    </footer>
+    <!-- Bootstrap JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
+        integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous">
+        </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.min.js"
+        integrity="sha384-7VPbUDkoPSGFnVtYi0QogXtr74QeVeeIs99Qfg5YCF+TidwNdjvaKZX19NZ/e6oz" crossorigin="anonymous">
+        </script>
+    <!-- Font Awesome JS File -->
+    <script src="https://kit.fontawesome.com/79a8ade1e9.js" crossorigin="anonymous"></script>
+    <!-- External JS File -->
+    <script src="script.js"></script>
+    <!-- Chart JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+
+</html>
